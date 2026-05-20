@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROSEC SURVEILLANCE | Envisioned Security</title>
+    <meta name="description" content="Kenya's Premier Integrated Security Solutions. Professional guarding, dog services, CCTV & electronic security.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --bg-primary: #090909;
+            --bg-secondary: #1a1a1a;
+            --bg-navbar: #0f0f0f;
+            --accent-gold: #C9A84C;
+            --accent-gold-hover: #b8973f;
+            --text-primary: #F0EDE6;
+            --text-muted: #888880;
+            --danger-red: #8B1A1A;
+            --border-subtle: rgba(201, 168, 76, 0.15);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-gold: 0 10px 40px rgba(201, 168, 76, 0.15);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+        }
+
+        .logo-sub {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            border: 1.5px solid var(--accent-gold);
+            padding: 10px 24px;
+            color: var(--accent-gold) !important;
+            transition: var(--transition-smooth) !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        /* Radar/Grid SVG Overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.25;
+        }
+
+        .radar-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+        }
+
+        .radar-svg {
+            width: 100%;
+            height: 100%;
+            animation: radarRotate 20s linear infinite;
+        }
+
+        @keyframes radarRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 24px;
+        }
+
+        .hero-tagline {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            letter-spacing: 8px;
+            line-height: 1.05;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.5s forwards;
+        }
+
+        .hero-subline {
+            font-family: 'Barlow', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.7s forwards;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.9s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(240, 237, 230, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Arrow */
+        .scroll-arrow {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounceArrow 2s ease-in-out infinite;
+            opacity: 0;
+            animation-delay: 1.5s;
+            animation-fill-mode: forwards;
+        }
+
+        .scroll-arrow svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--accent-gold);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        @keyframes bounceArrow {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            40% { transform: translateX(-50%) translateY(12px); }
+            60% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ============================================
+           STATS BAR
+           ============================================ */
+        .stats-bar {
+            background: var(--bg-navbar);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 60px 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60px;
+            background: var(--border-subtle);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--accent-gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           SECTION HEADERS
+           ============================================ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 24px auto 0;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-left h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            letter-spacing: 3px;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .about-left p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-left strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .values-list {
+            list-style: none;
+        }
+
+        .values-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(136, 136, 128, 0.15);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .values-list li:last-child {
+            border-bottom: none;
+        }
+
+        .value-icon {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services-section {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(26, 26, 26, 0.4) 50%, var(--bg-primary) 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(136, 136, 128, 0.1);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: default;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-gold);
+            border-color: rgba(201, 168, 76, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 24px;
+            color: var(--accent-gold);
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent-gold);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .service-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           HOW WE WORK (TIMELINE)
+           ============================================ */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 16.66%;
+            right: 16.66%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-gold) 100%);
+            opacity: 0.4;
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-step:hover .timeline-number {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .timeline-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-section {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(15, 15, 15, 0.8) 100%);
+        }
+
+        .contact-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contact-info {
+            padding: 60px 50px;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .contact-info h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .office-block {
+            margin-bottom: 36px;
+        }
+
+        .office-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .office-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .office-title svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-gold);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .office-detail {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            padding-left: 28px;
+        }
+
+        .office-detail a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .office-detail a:hover {
+            color: var(--accent-gold);
+        }
+
+        .contact-form-wrapper {
+            padding: 60px 50px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(9, 9, 9, 0.6);
+            border: 1px solid rgba(136, 136, 128, 0.2);
+            padding: 14px 18px;
+            color: var(--text-primary);
+            font-family: 'Barlow', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-gold);
+            background: rgba(9, 9, 9, 0.8);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: var(--danger-red);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-group.has-error input,
+        .form-group.has-error textarea {
+            border-color: var(--danger-red);
+        }
+
+        .form-group.has-error .form-error {
+            display: block;
+        }
+
+        .form-success {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 16px 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            display: none;
+            animation: fadeUp 0.5s ease-out;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border: 2px solid var(--accent-gold);
+            padding: 16px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--bg-navbar);
+            border-top: 1px solid var(--border-subtle);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo-main {
+            font-size: 1.8rem;
+        }
+
+        .footer-brand .logo-sub {
+            font-size: 0.7rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .footer-links h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1024px) {
+            .about-grid {
+                gap: 50px;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-card {
+                grid-template-columns: 1fr;
+            }
+            .contact-info {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .timeline::before {
+                display: none;
+            }
+            .timeline {
+                flex-direction: column;
+                gap: 50px;
+            }
+            .timeline-step {
+                text-align: left;
+                display: flex;
+                gap: 24px;
+                align-items: flex-start;
+            }
+            .timeline-number {
+                margin: 0;
+                flex-shrink: 0;
+            }
+            .timeline-content {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--bg-navbar);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--border-subtle);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            .stat-item:nth-child(2)::after {
+                display: none;
+            }
+            .stat-item:nth-child(1)::after,
+            .stat-item:nth-child(3)::after {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .contact-info,
+            .contact-form-wrapper {
+                padding: 40px 30px;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            .radar-container {
+                width: 500px;
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-padding {
+                padding: 70px 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .stat-item::after {
+                display: none !important;
+            }
+            .timeline-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            .timeline-number {
+                margin: 0 auto 16px;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-main">PROSEC</span>
+                <span class="logo-sub">SURVEILLANCE</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <header class="hero" id="home">
+        <div class="hero-overlay">
+            <div class="grid-overlay"></div>
+            <div class="radar-container">
+                <svg class="radar-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#C9A84C;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#C9A84C;stop-opacity:0" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="200" cy="200" r="180" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+                    <circle cx="200" cy="200" r="140" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+                    <circle cx="200" cy="200" r="100" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.15"/>
+                    <circle cx="200" cy="200" r="60" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.1"/>
+                    <line x1="200" y1="20" x2="200" y2="380" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+                    <line x1="20" y1="200" x2="380" y2="200" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+                    <line x1="73" y1="73" x2="327" y2="327" stroke="#C9A84C" stroke-width="0.5" opacity="0.15"/>
+                    <line x1="327" y1="73" x2="73" y2="327" stroke="#C9A84C" stroke-width="0.5" opacity="0.15"/>
+                    <path d="M200,200 L200,20 A180,180 0 0,1 380,200 Z" fill="url(#radarGrad)" opacity="0.6"/>
+                    <circle cx="200" cy="200" r="4" fill="#C9A84C" opacity="0.8"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-tagline">Government Registered &mdash; Republic of Kenya</p>
+            <h1 class="hero-headline">ENVISIONED SECURITY</h1>
+            <p class="hero-subline">Kenya's Premier Integrated Security Solutions</p>
+            <div class="hero-ctas">
+                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+        <a href="#stats" class="scroll-arrow" aria-label="Scroll down">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </a>
+    </header>
+
+    <!-- ============================================
+         STATS BAR
+         ============================================ -->
+    <section class="stats-bar" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="3" data-suffix="+">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="6" data-suffix="">0</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="24" data-suffix="/7">0</div>
+                    <div class="stat-label">Surveillance</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="500" data-suffix="+">0</div>
+                    <div class="stat-label">Clients Protected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section class="section-padding fade-in-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Who We Are</p>
+                <h2 class="section-title">ABOUT PROSEC</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-left">
+                    <h2>Securing Kenya With Excellence &amp; Integrity</h2>
+                    <p>Prosec Surveillance is a <strong>registered security firm</strong> operating within the Republic of Kenya. In operation for over three years, we are headquartered in <strong>Nairobi</strong> and have expanded into <strong>Mombasa, Eldoret, Kitale, Embu, Voi</strong> and other major towns &mdash; with a national outlook.</p>
+                    <p>Our strength lies in providing <strong>excellent security services at the most affordable rates</strong>. Our portfolio covers security guards, trained dogs, and electronic security systems. Management and staff are dedicated to continuous training and human resource development to meet current and future customer needs.</p>
+                    <p>We develop, enhance and promote internationally acceptable standards in the security industry, producing competent, market-driven professionals who are conscious of and responsive to dynamic challenges facing society.</p>
+                </div>
+                <div class="about-right">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 3px; color: var(--accent-gold); margin-bottom: 24px;">OUR CORE VALUES</h3>
+                    <ul class="values-list">
+                        <li><span class="value-icon"></span> Professionalism</li>
+                        <li><span class="value-icon"></span> Integrity</li>
+                        <li><span class="value-icon"></span> Creative Innovation</li>
+                        <li><span class="value-icon"></span> Teamwork</li>
+                        <li><span class="value-icon"></span> Unity of Purpose</li>
+                        <li><span class="value-icon"></span> Humility &amp; Respect for Customer</li>
+                        <li><span class="value-icon"></span> Executive Performance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SERVICES SECTION
+         ============================================ -->
+    <section class="section-padding services-section fade-in-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">What We Offer</p>
+                <h2 class="section-title">OUR SERVICES</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1: Guarding -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Guarding Services</h3>
+                    <p class="service-desc">Well-trained and customer-sensitive guards deployed to residential, corporate and commercial clients. Guards undergo rigorous training for 3 weeks. Only those who qualify are deployed. Once deployed, they are closely monitored by supervisors to ensure high standards of professionalism are maintained.</p>
+                </div>
+                <!-- Service 2: Dog Services -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M10 5.172C10 3.153 8.575 2 6.632 2 3.895 2 2 4.297 2 7.07c0 3.254 2.931 6.155 6 8.308 3.07-2.153 6-5.054 6-8.308C14 4.297 12.105 2 9.368 2 7.425 2 6 3.153 6 5.172"/>
+                            <path d="M10 14c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3"/>
+                            <path d="M18 10c2 0 3 1.5 3 3s-1 3-3 3"/>
+                            <path d="M14 17c0 2-1.5 3-3 3s-3-1-3-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Dog Services</h3>
+                    <p class="service-desc">To enhance security, Prosec introduced Dog Handling/Dog Surveillance. We offer a variety of dog breeds sourced from Europe, Latin America, South Africa, etc. Dogs are handled by professionally trained personnel. Dogs are well trained, have a high sense of sensitivity to intrusion, and Veterinary officers ensure their wellbeing.</p>
+                </div>
+                <!-- Service 3: CCTV & Electronic -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">CCTV &amp; Electronic Security</h3>
+                    <p class="service-desc">Access control, CCTV digital monitoring, recording and transmission systems, and comprehensive security consulting. We design and implement cutting-edge electronic surveillance infrastructure tailored to your specific premises and threat landscape.</p>
+                </div>
+                <!-- Service 4: Back-Up System -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                            <path d="M12 6v6l4 2"/>
+                            <path d="M17 17l3 3M17 17l3-3M17 17h6"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Back-Up System</h3>
+                    <p class="service-desc">Prosec has divided coverage areas into zones, each assigned a response team fully equipped with a back-up vehicle and dogs. Response teams are efficient, qualified, and trained to combat armed intruders. Radio Base Stations are mounted at client premises at FREE COST. Radio handsets are VHF type covering a 50KM&sup2; minimum radius.</p>
+                </div>
+                <!-- Service 5: Supervision -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Supervision</h3>
+                    <p class="service-desc">Operations are run by smartly uniformed security operatives with high standards of discipline. A back-up team of mobile supervisors with Motorola radio handsets check guards at their assignments on a five-day/night patrol network every 12 hours. Supervisors have clearly written instructions and always sign inspection logs. Constant communication 24hrs via VHF hand portable radios.</p>
+                </div>
+                <!-- Service 6: Integrated Surveillance -->
+                <div class="service-card fade-in-section">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Integrated Surveillance</h3>
+                    <p class="service-desc">Unmatched 24/7 surveillance combining all the above for complete client peace of mind. Our integrated approach layers physical guarding, canine units, electronic monitoring, rapid response, and strict supervision into one cohesive security ecosystem tailored to your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HOW WE WORK (TIMELINE)
+         ============================================ -->
+    <section class="section-padding fade-in-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Our Process</p>
+                <h2 class="section-title">HOW WE WORK</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-step fade-in-section">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Assess</h3>
+                        <p class="timeline-desc">We conduct a comprehensive security audit of your premises, identifying vulnerabilities and understanding your unique risk profile before designing a tailored protection strategy.</p>
+                    </div>
+                </div>
+                <div class="timeline-step fade-in-section">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Deploy</h3>
+                        <p class="timeline-desc">Qualified personnel, trained dogs, and electronic systems are strategically deployed. Every guard is matched to assignment requirements and equipped with VHF radio communication.</p>
+                    </div>
+                </div>
+                <div class="timeline-step fade-in-section">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Monitor</h3>
+                        <p class="timeline-desc">24/7 supervision via mobile patrols, CCTV monitoring, and radio base stations. Supervisors conduct inspections every 12 hours to maintain the highest standards of discipline.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         ============================================ -->
+    <section class="section-padding contact-section fade-in-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Reach Out</p>
+                <h2 class="section-title">CONTACT US</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h3>OUR OFFICES</h3>
+
+                    <div class="office-block">
+                        <div class="office-title">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Head Office
+                        </div>
+                        <div class="office-detail">
+                            P.O. Box 2337-00200, Nairobi, Kenya<br>
+                            <a href="tel:+254723722290">+254 723 722 290</a> / <a href="tel:+254707681494">+254 707 681 494</a><br>
+                            <a href="mailto:prosecsurveillance@gmail.com">prosecsurveillance@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="office-block">
+                        <div class="office-title">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Branch Office
+                        </div>
+                        <div class="office-detail">
+                            P.O. Box 204-40413, Kehancha, Kenya<br>
+                            <a href="tel:+254795814884">+254 795 814 884</a> / <a href="tel:+254729464685">+254 729 464 685</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h3>SEND A MESSAGE</h3>
+                    <div class="form-success" id="formSuccess">
+                        &#10003; Message sent successfully. We will contact you shortly.
+                    </div>
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your full name">
+                            <span class="form-error">Please enter your full name</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com">
+                            <span class="form-error">Please enter a valid email address</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your security needs..."></textarea>
+                            <span class="form-error">Please enter your message (minimum 10 characters)</span>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-main">PROSEC</span>
+                        <span class="logo-sub">SURVEILLANCE</span>
+                    </a>
+                    <p class="footer-tagline">"Envisioned Security"</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Guarding Services</a></li>
+                        <li><a href="#services">Dog Services</a></li>
+                        <li><a href="#services">CCTV &amp; Electronic</a></li>
+                        <li><a href="#services">Back-Up System</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Prosec Surveillance. All Rights Reserved. | Government Registered Security Firm, Republic of Kenya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================
+            // NAVBAR SCROLL EFFECT
+            // ============================================
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+
+            function handleScroll() {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                lastScroll = currentScroll;
+            }
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            // ============================================
+            // MOBILE HAMBURGER MENU
+            // ============================================
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const navLinkItems = navLinks.querySelectorAll('a');
+
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Close menu on link click
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // ============================================
+            // INTERSECTION OBSERVER - FADE IN SECTIONS
+            // ============================================
+            const fadeObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.12
+            };
+
+            const fadeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, fadeObserverOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                fadeObserver.observe(section);
+            });
+
+            // ============================================
+            // STATS COUNT-UP ANIMATION
+            // ============================================
+            const statsSection = document.querySelector('.stats-bar');
+            let statsAnimated = false;
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        animateStats();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            statsObserver.observe(statsSection);
+
+            function animateStats() {
+                const statNumbers = document.querySelectorAll('.stat-number');
+
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-target'));
+                    const suffix = stat.getAttribute('data-suffix') || '';
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function updateNumber(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+
+                        // Ease out cubic
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(easeOut * target);
+
+                        stat.textContent = current + suffix;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateNumber);
+                        } else {
+                            stat.textContent = target + suffix;
+                        }
+                    }
+
+                    requestAnimationFrame(updateNumber);
+                });
+            }
+
+            // ============================================
+            // STAGGERED SERVICE CARDS ANIMATION
+            // ============================================
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach((card, index) => {
+                card.style.transitionDelay = (index * 0.1) + 's';
+            });
+
+            // ============================================
+            // CONTACT FORM VALIDATION
+            // ============================================
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Name validation
+                const nameField = document.getElementById('name');
+                const nameGroup = nameField.parentElement;
+                const nameValue = nameField.value.trim();
+
+                if (nameValue.length < 2) {
+                    nameGroup.classList.add('has-error');
+                    isValid = false;
+                } else {
+                    nameGroup.classList.remove('has-error');
+                }
+
+                // Email validation
+                const emailField = document.getElementById('email');
+                const emailGroup = emailField.parentElement;
+                const emailValue = emailField.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailRegex.test(emailValue)) {
+                    emailGroup.classList.add('has-error');
+                    isValid = false;
+                } else {
+                    emailGroup.classList.remove('has-error');
+                }
+
+                // Message validation
+                const messageField = document.getElementById('message');
+                const messageGroup = messageField.parentElement;
+                const messageValue = messageField.value.trim();
+
+                if (messageValue.length < 10) {
+                    messageGroup.classList.add('has-error');
+                    isValid = false;
+                } else {
+                    messageGroup.classList.remove('has-error');
+                }
+
+                if (isValid) {
+                    // Show success message
+                    formSuccess.classList.add('show');
+                    contactForm.reset();
+
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        formSuccess.classList.remove('show');
+                    }, 5000);
+                }
+            });
+
+            // Real-time validation removal on input
+            ['name', 'email', 'message'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                field.addEventListener('input', function() {
+                    this.parentElement.classList.remove('has-error');
+                });
+            });
+
+            // ============================================
+            // SMOOTH SCROLL FOR ANCHOR LINKS (fallback)
+            // ============================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
